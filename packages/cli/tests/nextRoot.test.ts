@@ -230,6 +230,7 @@ describe("buildLibSourceContent", () => {
     expect(content).toContain('dir: "../blog"');
     expect(content).toContain("schema: portoDocSchema");
     expect(content).toContain("schema: portoBlogSchema");
+    expect(content.match(/async: false/g)).toHaveLength(2);
     expect(content).toContain('baseUrl: "/docs"');
     expect(content).toContain("slugs: portoSlugs");
     expect(content).toContain(

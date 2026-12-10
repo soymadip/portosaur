@@ -37,10 +37,9 @@ import { PageTitle } from "./parts/PageTitle.tsx";
  * DocPage — one docs/notes page. Rendered by the generated
  * `app/docs/[[...slug]]/page.tsx` inside `DocsLayout`.
  *
- * Reads everything directly off `page.data` — the fumadocs-mdx
- * collections are eager (no `async: true`), so there is no
- * `load()` to call (calling it would crash: `load` exists only
- * on lazy/async entries).
+ * Reads everything directly off `page.data` — the generated
+ * fumadocs-mdx collections set `async: false`, so content is
+ * loaded upfront and there is no `load()` to call.
  *
  * - `page.data.body` — the MDX component
  * - `page.data.toc` — `TOCItemType[]` (H2+ only. The H1 was

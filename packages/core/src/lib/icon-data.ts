@@ -5,19 +5,25 @@
  * import this. Components render from the generated per-site map.
  */
 
+import { createRequire } from "node:module";
 import { getIconData, iconToSVG } from "@iconify/utils";
 import type { IconifyJSON } from "@iconify/types";
-// The `with { type: "json" }` attributes are load-bearing: the scan
-// script runs under plain node, which refuses JSON imports without them.
-import lucideIcons from "@iconify-json/lucide/icons.json" with { type: "json" };
-import octiconIcons from "@iconify-json/octicon/icons.json" with { type: "json" };
-import simpleIcons from "@iconify-json/simple-icons/icons.json" with { type: "json" };
-import logosIcons from "@iconify-json/logos/icons.json" with { type: "json" };
-import mdiIcons from "@iconify-json/mdi/icons.json" with { type: "json" };
-import lineMdIcons from "@iconify-json/line-md/icons.json" with { type: "json" };
-import deviconIcons from "@iconify-json/devicon/icons.json" with { type: "json" };
-import streamlineIcons from "@iconify-json/streamline-sharp/icons.json" with { type: "json" };
-import fa7SolidIcons from "@iconify-json/fa7-solid/icons.json" with { type: "json" };
+
+// Load the packs with require(): fumadocs-mdx 16 evaluates the MDX
+// config in Node and drops JSON import attributes on the way.
+const require = createRequire(import.meta.url);
+const lucideIcons = require("@iconify-json/lucide/icons.json") as IconifyJSON;
+const octiconIcons = require("@iconify-json/octicon/icons.json") as IconifyJSON;
+const simpleIcons =
+  require("@iconify-json/simple-icons/icons.json") as IconifyJSON;
+const logosIcons = require("@iconify-json/logos/icons.json") as IconifyJSON;
+const mdiIcons = require("@iconify-json/mdi/icons.json") as IconifyJSON;
+const lineMdIcons = require("@iconify-json/line-md/icons.json") as IconifyJSON;
+const deviconIcons = require("@iconify-json/devicon/icons.json") as IconifyJSON;
+const streamlineIcons =
+  require("@iconify-json/streamline-sharp/icons.json") as IconifyJSON;
+const fa7SolidIcons =
+  require("@iconify-json/fa7-solid/icons.json") as IconifyJSON;
 
 import { getPrefixMap } from "./iconPrefixes.ts";
 import { normalizeIconId, type SiteIconData } from "./site-icons.ts";

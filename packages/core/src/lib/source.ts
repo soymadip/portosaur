@@ -37,10 +37,11 @@ import { readContentTitle } from "./content-title-server.ts";
 /**
  * Portosaur's frontmatter schema for doc/note/blog pages.
  *
- * Fumadocs' `pageSchema` requires `title` and carries `description`.
- * Portosaur keeps `title` optional (the content H1 is the fallback —
- * decision 11) and renames the description key to `desc` (decision
- * 25, matching Portosaur's `desc` convention). The remaining fields
+ * Fumadocs' `pageSchema` carries `description` and allows a React
+ * element as `icon`. Portosaur keeps `title` optional (the content
+ * H1 is the fallback — decision 11), renames the description key to
+ * `desc` (decision 25, matching Portosaur's `desc` convention), and
+ * keeps `icon` as a string name. The remaining fields
  * are the Astro `docSchema` shapes, minus `sidebar_position` (removed
  * — decision 24) and plus `math` (frontmatter flag for the KaTeX
  * stylesheet gate), `sidebar_collapsed` (per-page sidebar
@@ -58,10 +59,11 @@ import { readContentTitle } from "./content-title-server.ts";
  * `description`. Page metadata reads `page.data.desc` directly.
  */
 export const portoDocSchema = pageSchema
-  .omit({ title: true, description: true })
+  .omit({ title: true, description: true, icon: true })
   .extend({
     title: z.string().optional(),
     desc: z.string().optional(),
+    icon: z.string().optional(),
     hide_title: z.boolean().optional(),
     hide_desc: z.boolean().optional(),
     color: z.string().optional(),

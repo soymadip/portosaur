@@ -14,14 +14,14 @@ import type { PortosaurOptions } from "./siteConfig.ts";
  * The functions here only build the file *contents* (pure string builders).
  * The runner (`writeNextRoot`) resolves the options and writes the files.
  *
- * Two shapes are verified against the fumadocs-mdx source (15.6.2):
+ * Two shapes are verified against the fumadocs-mdx source (16.1.0):
  *
  * - The global `mdxOptions` in `source.config.ts` (`defineConfig`) apply
  *   to macro-defined collections too — the MDX builder falls back to
- *   `config.global.mdxOptions` for collections without collection-level
- *   options (`loaders/mdx/build-default.ts`).
+ *   `config.mdxOptions` for collections without collection-level
+ *   options (`dist/build-default-*.js`).
  * - `valueToExport` names become named exports of the compiled MDX module,
- *   reachable as `page.data._exports.<name>` (`runtime/server.ts`).
+ *   reachable as `page.data._exports.<name>` (`dist/runtime/macro.js`).
  */
 
 export interface NextRootArgs {
@@ -199,8 +199,10 @@ export default defineConfig({
  * slugs function, and page-tree transformers imported from
  * `@portosaur/core/lib/source`. The docs collection points at the notes
  * dir in portfolio mode and the docs dir in docs mode —
- * `options.site.notesDir` is already mode-aware. `postprocess` includes
- * the processed Markdown so the llms routes can render each page.
+ * `options.site.notesDir` is already mode-aware. Both collections stay
+ * eager (`async: false`) because routes and lists read `body`, `toc`,
+ * and `_exports` directly. `postprocess` includes the processed
+ * Markdown so the llms routes can render each page.
  */
 export function buildLibSourceContent(
   options: PortosaurOptions,
@@ -219,6 +221,7 @@ import {
 const docs = defineDocs({
   dir: ${JSON.stringify(rootRelativeDir(options.site.notesDir))},
   docs: {
+    async: false,
     schema: portoDocSchema,
     postprocess: {
       includeProcessedMarkdown: true,
@@ -232,6 +235,7 @@ const docs = defineDocs({
 const blog = defineCollections({
   type: "doc",
   dir: ${JSON.stringify(rootRelativeDir(options.site.blogDir))},
+  async: false,
   schema: portoBlogSchema,
   postprocess: {
     includeProcessedMarkdown: true,

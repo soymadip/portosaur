@@ -16,9 +16,6 @@
         }
       }
     },
-    "icon": {
-      "type": "string"
-    },
     "full": {
       "type": "boolean"
     },
@@ -40,6 +37,9 @@
       "type": "string"
     },
     "desc": {
+      "type": "string"
+    },
+    "icon": {
       "type": "string"
     },
     "hide_title": {

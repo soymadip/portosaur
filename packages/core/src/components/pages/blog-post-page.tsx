@@ -39,8 +39,8 @@ import { SiteShell } from "./frame/SiteShell.tsx";
  * sizer when they are local files the build can read (remote
  * URLs and unsizable files keep a plain `<img>`).
  *
- * Reads everything directly off `post.data` — the collections
- * are eager, so there is no `load()` to call (see `DocPage`).
+ * Reads everything directly off `post.data` — the generated
+ * collections set `async: false` (see `DocPage`).
  */
 
 /** A blog post, as the generated route passes it. */
