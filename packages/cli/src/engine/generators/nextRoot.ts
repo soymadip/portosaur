@@ -14,7 +14,7 @@ import type { PortosaurOptions } from "./siteConfig.ts";
  * The functions here only build the file *contents* (pure string builders).
  * The runner (`writeNextRoot`) resolves the options and writes the files.
  *
- * Two shapes are verified against the fumadocs-mdx source (16.1.0):
+ * Two shapes are verified against the fumadocs-mdx source (16.1.1):
  *
  * - The global `mdxOptions` in `source.config.ts` (`defineConfig`) apply
  *   to macro-defined collections too — the MDX builder falls back to
